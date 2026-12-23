@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  // Dragão gerado a partir do wallpaper
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/dragon.txt",
+    "color": { "1": "#f5f6f7", "2": "#c0c9d6", "3": "#8fa3bf" },
+    "padding": { "left": 1, "right": 4 }
+  },
+  "display": { "separator": "  ", "color": { "keys": "#8fa3bf", "title": "#f5f6f7" } },
+  "modules": [
+    "title",
+    "break",
+    { "type": "os", "key": "sistema", "format": "{pretty-name}" },
+    { "type": "kernel", "key": "kernel ", "format": "{release}" },
+    { "type": "uptime", "key": "ligado " },
+    { "type": "packages", "key": "pacotes" },
+    { "type": "wm", "key": "wm     ", "format": "{pretty-name}" },
+    { "type": "cpu", "key": "cpu    ", "format": "{name}" },
+    { "type": "gpu", "key": "gpu    ", "format": "{name}" },
+    { "type": "memory", "key": "memória", "format": "{used} / {total} ({percentage})" },
+    { "type": "disk", "key": "disco  ", "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})" },
+    { "type": "battery", "key": "bateria", "format": "{capacity}" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

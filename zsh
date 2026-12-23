@@ -10,7 +10,7 @@ export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+ZSH_THEME="" # o prompt é do starship
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -123,6 +123,36 @@ alias dpd="docker compose down"
 # SSH 
 alias awssh='ssh -i ~/.ssh/id_ed25519_aws ubuntu@18.228.137.159'
 alias killssh='pkill -f "ssh.*5433"'
+
+# FERRAMENTAS
+if command -v eza >/dev/null; then
+  # Fora de um terminal o eza espera dados na entrada e trava; ali vale o ls comum
+  unalias ls 2>/dev/null
+  function ls {
+    if [[ -t 0 && -t 1 ]]; then eza --icons=auto --group-directories-first "$@"
+    else command ls "$@"; fi
+  }
+  alias ll="eza -l --git --icons=auto --group-directories-first --time-style=long-iso"
+  alias la="ll -a"
+  alias lt="eza --tree --level=2 --icons=auto --group-directories-first"
+fi
+export BAT_THEME=ansi
+command -v batcat >/dev/null && alias bat="batcat" cat="batcat --paging=never --style=plain"
+export FZF_DEFAULT_OPTS="--height=45% --layout=reverse --border=rounded \
+  --color=bg+:#1b1c1f,fg:#d8dade,fg+:#f5f6f7,hl:#8fa3bf,hl+:#8fa3bf,border:#2a2c30 \
+  --color=prompt:#8fa3bf,pointer:#8fa3bf,marker:#cdb27c,info:#6c7078,header:#6c7078"
+# Ctrl+R histórico, Ctrl+T arquivos, Alt+C pastas; "z pasta" pula para uma já visitada
+command -v fzf >/dev/null && source <(fzf --zsh)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# Resumo do sistema ao abrir cada janela do kitty (só uma vez por janela)
+if [[ -t 1 && -n $KITTY_WINDOW_ID && $FETCH_SHOWN != $KITTY_PID-$KITTY_WINDOW_ID ]] &&
+  command -v fastfetch >/dev/null; then
+  export FETCH_SHOWN=$KITTY_PID-$KITTY_WINDOW_ID
+  # sem o dragão quando a janela é estreita
+  if (( COLUMNS >= 90 )); then fastfetch; else fastfetch --logo none; fi
+fi
 
 # Sugestões do histórico e destaque de sintaxe (o highlighting deve ser o último)
 for f in zsh-autosuggestions zsh-syntax-highlighting; do

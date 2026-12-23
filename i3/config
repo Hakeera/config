@@ -16,7 +16,7 @@ set $inactive-bg-color   #0a0a0b
 set $text-color          #f5f6f7
 set $inactive-text-color #6c7078
 set $urgent-bg-color     #c2606a
-set $indicator-color     #d8dade
+set $indicator-color     #8fa3bf
 set $focused-border      #8fa3bf
 set $unfocused-border    #1b1c1f
 
@@ -27,7 +27,7 @@ hide_edge_borders none
 
 # Configuração das cores das janelas
 #                       border              background         text                 indicator
-client.focused          $focused-border     $bg-color          $text-color          $indicator-color
+client.focused          $focused-border     $bg-color          $text-color          $indicator-color $focused-border
 client.unfocused        $unfocused-border   $inactive-bg-color $inactive-text-color $indicator-color
 client.focused_inactive $unfocused-border   $inactive-bg-color $inactive-text-color $indicator-color
 client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color          $indicator-color
@@ -170,19 +170,10 @@ bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
 # Atribuir aplicações específicas a workspaces
-assign [class="firefox"] $ws2
-assign [class="Brave-browser"] $ws2
-assign [class="code"] $ws3
-assign [class="Code"] $ws3
-assign [class="Nautilus"] $ws4
-assign [class="Thunar"] $ws4
-assign [class="Spotify"] $ws5
-assign [class="Discord"] $ws6
-assign [class="Telegram"] $ws6
-assign [class="Steam"] $ws7
-assign [class="VirtualBox"] $ws8
-assign [class="Gimp"] $ws9
-assign [class="Inkscape"] $ws9
+assign [class="firefox"] $ws3
+assign [class="Brave-browser"] $ws3
+assign [class="code"] $ws1
+assign [class="Code"] $ws1
 
 # Regras para janelas flutuantes
 for_window [class="Pavucontrol"] floating enable
@@ -194,6 +185,8 @@ for_window [class="Nitrogen"] floating enable
 for_window [class="Thunar" title="File Operation Progress"] floating enable
 for_window [class="feh"] floating enable
 for_window [class="Rofi"] floating enable
+# Terminal flutuante (Alt+t mostra/esconde)
+for_window [class="^scratchpad$"] floating enable, border pixel 2, resize set 70 ppt 65 ppt, move position center, move scratchpad, scratchpad show
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="bubble"] floating enable
 for_window [window_role="task_dialog"] floating enable
@@ -275,11 +268,12 @@ mode "$mode_gaps_outer" {
 }
 
 # Atalhos personalizados
-bindsym $mod+b exec brave-browser 
+bindsym $mod+b workspace number $ws3; exec brave-browser
 bindsym $mod+Shift+z exec /bin/systemctl poweroff
 bindsym $mod+Shift+s exec /bin/systemctl suspend
 bindsym $mod+Shift+t exec thunar
 bindsym $mod+Shift+x exec --no-startup-id loginctl lock-session
+bindsym $mod+t exec --no-startup-id ~/.config/scripts/scratchpad.sh
 bindsym $mod+x exec --no-startup-id ~/.config/scripts/powermenu.sh
 
 # Habilitar IPC para o Polybar

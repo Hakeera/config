@@ -1,0 +1,75 @@
+# Prompt em duas linhas, nas cores do tema
+add_newline = true
+palette = "kali"
+format = """
+$username$hostname$directory$git_branch$git_state$git_status$golang$nodejs$python$docker_context$cmd_duration
+$jobs$character"""
+
+[palettes.kali]
+accent = "#8fa3bf"
+bright = "#f5f6f7"
+muted = "#6c7078"
+alert = "#c2606a"
+ok = "#8fb39a"
+warn = "#cdb27c"
+
+[character]
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold alert)"
+
+[username]
+format = "[$user]($style)"
+style_user = "muted"
+style_root = "bold alert"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "warn"
+
+[directory]
+format = "[ ](accent)[$path]($style)[$read_only]($read_only_style) "
+style = "bold bright"
+read_only = " "
+read_only_style = "alert"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = " "
+style = "accent"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "warn"
+
+[golang]
+format = "[$symbol$version]($style) "
+symbol = " "
+version_format = "${major}.${minor}"
+style = "muted"
+
+[nodejs]
+format = "[$symbol$version]($style) "
+symbol = " "
+style = "muted"
+
+[python]
+format = "[$symbol$version( $virtualenv)]($style) "
+symbol = " "
+style = "muted"
+
+[docker_context]
+format = "[$symbol$context]($style) "
+symbol = " "
+style = "muted"
+
+[cmd_duration]
+min_time = 2000
+format = "[ $duration]($style) "
+style = "muted"
+
+[jobs]
+symbol = " "
+style = "warn"

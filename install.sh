@@ -17,6 +17,7 @@ PACKAGES=(
   # tela de bloqueio (redimensiona o wallpaper)
   imagemagick
   # terminal e desenvolvimento
+  starship eza bat fzf zoxide btop fastfetch
   zsh zsh-autosuggestions zsh-syntax-highlighting git curl neovim golang-go docker.io docker-compose
 )
 
@@ -58,10 +59,17 @@ link rofi/config.rasi   "$HOME/.config/rofi/config.rasi"
 link kitty/kitty.conf   "$HOME/.config/kitty/kitty.conf"
 link dunst/dunstrc      "$HOME/.config/dunst/dunstrc"
 link gtk-3.0/settings.ini "$HOME/.config/gtk-3.0/settings.ini"
+link starship/starship.toml "$HOME/.config/starship.toml"
+link fastfetch/config.jsonc "$HOME/.config/fastfetch/config.jsonc"
+link fastfetch/dragon.txt "$HOME/.config/fastfetch/dragon.txt"
+link btop/themes/kali.theme "$HOME/.config/btop/themes/kali.theme"
 link scripts            "$HOME/.config/scripts"
 
 if [[ ! -f "$HOME/pics/wpp.jpg" ]]; then
   mkdir -p "$HOME/pics"
   cp "$REPO/pics/wpp.jpg" "$HOME/pics/wpp.jpg"
 fi
+# Cópia, não link: o btop regrava este arquivo ao sair
+[[ -f "$HOME/.config/btop/btop.conf" ]] ||
+  cp "$REPO/btop/btop.conf" "$HOME/.config/btop/btop.conf"
 echo "Pronto. Saia da sessão e entre de novo no i3."
