@@ -37,9 +37,21 @@ mapfile -t rm_list < <(installed "${REMOVE[@]}")
 mapfile -t keep_list < <(installed "${KEEP[@]}")
 ((${#rm_list[@]})) || { echo "Nada a remover."; exit 0; }
 
-args=(--purge --autoremove --no-upgrade install "${keep_list[@]}" "${rm_list[@]/%/-}")
+# O kali-desktop-xfce é "Protected: yes" e o apt se recusa a removê-lo sem esta opção.
+# Como ela vale para qualquer pacote, a checagem abaixo garante que só ele é afetado.
+args=(--allow-remove-essential --purge --autoremove --no-upgrade install "${keep_list[@]}" "${rm_list[@]/%/-}")
+sim=$(apt-get -s "${args[@]}")
+critical=$(comm -12 \
+  <(awk '$1=="Remv"||$1=="Purg"{sub(/:.*/,"",$2); print $2}' <<<"$sim" | sort -u) \
+  <(dpkg-query -W -f '${Package} ${Essential} ${Protected}\n' |
+    awk '($2=="yes"||$3=="yes") && $1!="kali-desktop-xfce"{print $1}' | sort -u))
+if [[ -n "$critical" ]]; then
+  printf 'Abortado: pacotes essenciais do sistema sairiam junto:\n%s\n' "$critical" >&2
+  exit 1
+fi
+
 if [[ "${1:-}" == "--simular" ]]; then
-  apt-get -s "${args[@]}"
+  printf '%s\n' "$sim"
 else
   list="$HOME/.config-backup/pacotes-$(date +%Y%m%d-%H%M%S).txt"
   mkdir -p "${list%/*}"; apt-mark showmanual >"$list"
