@@ -11,18 +11,18 @@
 set $mod Mod1
 
 # Definir cores do tema
-set $bg-color            #2f343f
-set $inactive-bg-color   #2f343f
-set $text-color          #f3f4f5
-set $inactive-text-color #676e7d
-set $urgent-bg-color     #e53935
-set $indicator-color     #00ff00
-set $focused-border      #4c7899
-set $unfocused-border    #333333
+set $bg-color            #0a0a0b
+set $inactive-bg-color   #0a0a0b
+set $text-color          #f5f6f7
+set $inactive-text-color #6c7078
+set $urgent-bg-color     #c2606a
+set $indicator-color     #d8dade
+set $focused-border      #8fa3bf
+set $unfocused-border    #1b1c1f
 
 # Configuração de bordas das janelas
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 0
+default_floating_border pixel 0
 hide_edge_borders none
 
 # Configuração das cores das janelas
@@ -35,10 +35,12 @@ client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color      
 # Gaps (espaçamento entre janelas)
 gaps inner 8
 gaps outer 4
+# sem espaço entre a polybar e as janelas (-8 anula o gap interno)
+gaps top -8
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:DejaVu Sans Mono 10
+font pango:Fira Code Medium 10
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
@@ -48,22 +50,20 @@ exec --no-startup-id dex --autostart --environment i3
 # they are included here as an example. Modify as you see fit.
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id xss-lock --transfer-sleep-lock -- ~/.config/scripts/lock.sh
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
+# (iniciado pelo dex, via /etc/xdg/autostart; aparece na bandeja da polybar)
 
-# Use pactl to adjust volume in PulseAudio.
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
-
-# Controle de brilho da tela
-bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+# Volume e brilho, com aviso na tela
+set $osd exec --no-startup-id ~/.config/scripts/osd.sh
+bindsym XF86AudioRaiseVolume $osd volume up
+bindsym XF86AudioLowerVolume $osd volume down
+bindsym XF86AudioMute $osd volume mute
+bindsym XF86AudioMicMute $osd mic mute
+bindsym XF86MonBrightnessUp $osd brightness up
+bindsym XF86MonBrightnessDown $osd brightness down
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -279,15 +279,16 @@ bindsym $mod+b exec brave-browser
 bindsym $mod+Shift+z exec /bin/systemctl poweroff
 bindsym $mod+Shift+s exec /bin/systemctl suspend
 bindsym $mod+Shift+t exec thunar
+bindsym $mod+Shift+x exec --no-startup-id loginctl lock-session
+bindsym $mod+x exec --no-startup-id ~/.config/scripts/powermenu.sh
 
 # Habilitar IPC para o Polybar
 ipc-socket ~/.i3/i3-ipc.sock
 
 # Execuções automáticas
-exec --no-startup-id feh --bg-scale ~/Pictures/hollow.jpeg
-exec_always --no-startup-id ~/.fehbg
-exec --no-startup-id ~/.config/polybar/launch.sh
-exec --no-startup-id picom --config ~/.config/picom/picom.conf
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/pics/wpp.jpg
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+# picom: iniciado pelo dex (/etc/xdg/autostart), lê ~/.config/picom/picom.conf
 exec --no-startup-id redshift -l -21.9908:-47.8828 # Coordenadas de São Carlos
 exec --no-startup-id dunst # Notificações
 exec --no-startup-id unclutter # Esconde o cursor quando inativo

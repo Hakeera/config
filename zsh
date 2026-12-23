@@ -4,7 +4,7 @@
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-export PATH="$HOME/go/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -78,6 +78,13 @@ source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+
+export EDITOR=nvim
+export VISUAL=nvim
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
@@ -116,3 +123,9 @@ alias dpd="docker compose down"
 # SSH 
 alias awssh='ssh -i ~/.ssh/id_ed25519_aws ubuntu@18.228.137.159'
 alias killssh='pkill -f "ssh.*5433"'
+
+# Sugestões do histórico e destaque de sintaxe (o highlighting deve ser o último)
+for f in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -r /usr/share/$f/$f.zsh ]] && source /usr/share/$f/$f.zsh
+done
+unset f
